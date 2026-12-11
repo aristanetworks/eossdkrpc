@@ -9,6 +9,7 @@ package eos.remote;
 
 import "intf_types.proto";
 import "mpls_types.proto";
+import "rcf_expression_types.proto";
 
 enum NexthopGroupBackupNexthopsPolicy {
    NEXTHOP_GROUP_BACKUP_NEXTHOPS_ALL_TO_ALL = 0;
@@ -99,6 +100,9 @@ message NexthopGroup {
    // counters_unshared will decide the type of counter (shared/unshared). If it is
    // set, then counter_type will override counters_unshared.
    NexthopGroupEntryCounterType counter_type = 16;
+   // Unsupported. Do not set this field; requests with this field set are
+   // rejected, and it is never populated in responses.
+   RcfExpression resolution_policy = 17;
 }
 
 message NexthopGroupCounter {

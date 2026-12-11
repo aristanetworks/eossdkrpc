@@ -1,0 +1,16 @@
+// Copyright (c) 2026 Arista Networks, Inc.  All rights reserved.
+// Arista Networks, Inc. Confidential and Proprietary.
+
+syntax = "proto3";
+
+option go_package = "arista/EosSdkRpc";
+
+package eos.remote;
+
+// A routing control function expression used to filter nexthop group resolution.
+// The expression refers to a named RCF function compiled by RcfAgent.
+// Format: "function_name()" - the trailing parentheses are required.
+message RcfExpression {
+   // The RCF function expression string (e.g. "fabric_policy()").
+   string expression = 1;
+}
