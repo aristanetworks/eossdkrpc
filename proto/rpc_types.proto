@@ -37,11 +37,18 @@ enum RpcStatusCodes {
 }
 
 message RpcResponseStatus {
+   // One status equivalent to gRPC's own error codes.
    RpcStatusCodes status = 1;
+   // A descriptive message of the failure.
    string error_string = 2;
 }
 
 message BulkResponse {
+   // Number of operations processed successfully.
+   // The batch succeeded if this value equals the number of requested operations.
    uint64 processed = 1;
+   // If an operation fails, processed is less than the number of requested
+   // operations and identifies the zero-based index of the failed operation.
+   // In that case, this field describes the failure.
    RpcResponseStatus status = 2;
 }

@@ -100,8 +100,9 @@ message NexthopGroup {
    // counters_unshared will decide the type of counter (shared/unshared). If it is
    // set, then counter_type will override counters_unshared.
    NexthopGroupEntryCounterType counter_type = 16;
-   // Unsupported. Do not set this field; requests with this field set are
-   // rejected, and it is never populated in responses.
+   // Routing control function (RCF) expression for per-NHG resolution policy.
+   // When set, only routes accepted by this RCF expression are used for resolution;
+   // rejected routes are programmed as drops. Omit or set expression="" to clear.
    RcfExpression resolution_policy = 17;
 }
 
